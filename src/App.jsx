@@ -1,26 +1,33 @@
+import { AccessibilityProvider } from "./context/AccessibilityContext";
+
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
+import VoiceNavigation from "./components/VoiceNavigation";
 
 function App() {
-  return (
-    <>
-      <Navbar />
-      <Home />
+return (
+<AccessibilityProvider>
+  <Navbar />
 
-      <footer className="footer">
+  <VoiceNavigation />
 
-        <div className="footer-brand">
-          <h2>EchoBridge</h2>
-          <p>Connect. Communicate. Grow.</p>
-        </div>
+  <Home />
 
-        <p>
-          © 2026 EchoBridge. Building a more inclusive world.
-        </p>
+  <footer className="footer">
 
-      </footer>
-    </>
-  );
+    <div className="footer-brand">
+      <h2>EchoBridge</h2>
+      <p>Connect. Communicate. Grow.</p>
+    </div>
+
+    <p>
+      © 2026 EchoBridge. Building a more inclusive world.
+    </p>
+
+  </footer>
+
+</AccessibilityProvider>
+);
 }
 
 export default App;

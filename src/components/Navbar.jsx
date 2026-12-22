@@ -1,48 +1,56 @@
+import AccessibilityMenu from "./AccessibilityMenu";
+
 function Navbar() {
-  const navigation = [
-    { name: "Communication", link: "#communication" },
-    { name: "Community", link: "#community" },
-    { name: "Courses", link: "#courses" },
-    { name: "Opportunity", link: "#opportunity" },
-  ];
+const navigation = [
+{ name: "Communication", link: "/communication" },
+{ name: "Community", link: "/community" },
+{ name: "Courses", link: "/courses" },
+{ name: "Opportunity", link: "/opportunity" },
+];
 
-  return (
-    <header className="navbar">
-      <div className="navbar-container">
+return (
+<header className="navbar">
+  <div className="navbar-container">
 
-        {/* Brand */}
-        <a href="#home" className="brand">
-          <div className="brand-logo">E</div>
+    <a href="/" className="brand">
 
-          <div>
-            <h1>EchoBridge</h1>
-            <p>Connect. Communicate. Grow.</p>
-          </div>
-        </a>
+      <div className="brand-logo">E</div>
 
-        {/* Navigation */}
-        <nav aria-label="Main navigation" className="nav-links">
-          {navigation.map((item) => (
-            <a key={item.name} href={item.link}>
-              {item.name}
-            </a>
-          ))}
-        </nav>
-
-        {/* Profile and accessibility */}
-        <div className="nav-actions">
-          <button className="accessibility-button">
-            Accessibility
-          </button>
-
-          <button className="profile-button" aria-label="Open profile">
-            Profile
-          </button>
-        </div>
-
+      <div>
+        <h1>EchoBridge</h1>
+        <p>Connect. Communicate. Grow.</p>
       </div>
-    </header>
-  );
+
+    </a>
+
+    <nav aria-label="Main navigation" className="nav-links">
+
+      {navigation.map((item) => (
+        <a key={item.name} href={item.link}>
+          {item.name}
+        </a>
+      ))}
+
+    </nav>
+
+    <div className="nav-actions">
+
+      <AccessibilityMenu />
+
+      <button
+        className="profile-button"
+        type="button"
+        aria-label="Open profile"
+      >
+        Profile
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+);
 }
 
 export default Navbar;
