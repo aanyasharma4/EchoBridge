@@ -1,4 +1,5 @@
 import AccessibilityMenu from "./AccessibilityMenu";
+import { Link } from "react-router-dom";
 
 function Navbar() {
 const navigation = [
@@ -12,7 +13,7 @@ return (
 <header className="navbar">
   <div className="navbar-container">
 
-    <a href="/" className="brand">
+    <Link to="/" className="brand">
 
       <div className="brand-logo">E</div>
 
@@ -21,15 +22,15 @@ return (
         <p>Connect. Communicate. Grow.</p>
       </div>
 
-    </a>
+    </Link>
 
     <nav aria-label="Main navigation" className="nav-links">
 
       {navigation.map((item) => (
-        <a key={item.name} href={item.link}>
-          {item.name}
-        </a>
-      ))}
+        <Link key={item.name} to={item.link}>
+            {item.name}
+        </Link>
+    ))}
 
     </nav>
 

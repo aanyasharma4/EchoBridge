@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAccessibility } from "../context/AccessibilityContext";
 
 const commands = [
@@ -36,6 +37,7 @@ function VoiceNavigation() {
     announce,
   } = useAccessibility();
 
+  const navigate = useNavigate();
   const recognitionRef = useRef(null);
   const restartTimerRef = useRef(null);
   const [status, setStatus] = useState("");
@@ -94,7 +96,7 @@ function VoiceNavigation() {
       }
     };
 
-    recognition.onresult = (event) => {
+        recognition.onresult = (event) => {
       const result =
         event.results[event.results.length - 1][0].transcript
           .toLowerCase()
@@ -113,36 +115,11 @@ function VoiceNavigation() {
           `Opening ${target.replace("/", "") || "home"}`
         );
 
-        if (target === "/") {
-          window.scrollTo({
-            top: 0,
-            behavior: "smooth",
-          });
-
-          window.history.replaceState(null, "", "/");
-        } else {
-          const sectionId = target.replace("/", "");
-          const section = document.getElementById(sectionId);
-
-          if (section) {
-            section.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-            });
-
-            window.history.replaceState(
-              null,
-              "",
-              `#${sectionId}`
-            );
-          } else {
-            setStatus(`${sectionId} section not found.`);
-          }
-        }
+        navigate(target);
       } else {
         setStatus(`Command not recognised: ${result}`);
       }
-    };
+    }; // Closes recognition.onresult
 
     return () => {
       if (restartTimerRef.current) {
@@ -160,6 +137,7 @@ function VoiceNavigation() {
     setIsListening,
     setVoiceEnabled,
     announce,
+    navigate,
   ]);
 
   useEffect(() => {
