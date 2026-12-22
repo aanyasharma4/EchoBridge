@@ -60,19 +60,23 @@ function VoiceNavigation() {
     };
 
     recognition.onend = () => {
-      setIsListening(false);
+        setIsListening(false);
 
-      if (voiceEnabled) {
-        setTimeout(() => {
-          try {
-            recognition.start();
-          } catch {
-            // Recognition may already be starting.
-          }
-        }, 500);
-      } else {
-        setStatus("");
-      }
+        if (voiceEnabled) {
+            setStatus("Restarting voice navigation...");
+
+            setTimeout(() => {
+                if (recognitionRef.current === recognition) {
+                    try {
+                        recognition.start();
+                        } catch (error) {
+                 console.log("Recognition restart:", error.message);
+                    }
+                }
+            }, 500);
+        } else {
+            setStatus("");
+             }
     };
 
     recognition.onerror = (event) => {

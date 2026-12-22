@@ -161,7 +161,7 @@ function Home() {
               <p>{feature.description}</p>
 
               <a href={`/${feature.id}`} className="feature-link">
-                {feature.action} →
+                {feature.action}
               </a>
 
             </article>

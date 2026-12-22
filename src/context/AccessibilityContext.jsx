@@ -3,6 +3,7 @@ import {
   useContext,
   useEffect,
   useState,
+  useCallback,
 } from "react";
 
 const AccessibilityContext = createContext(null);
@@ -67,9 +68,9 @@ export function AccessibilityProvider({ children }) {
     };
   }, [readAloudEnabled]);
 
-  const announce = (message) => {
+  const announce = useCallback((message) => {
     setAnnouncement(message);
-  };
+    }, []);
 
   const value = {
     voiceEnabled,
