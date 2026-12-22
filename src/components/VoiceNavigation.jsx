@@ -31,11 +31,13 @@ const commands = [
 function VoiceNavigation() {
   const {
     voiceEnabled,
+    setVoiceEnabled,
     setIsListening,
     announce,
   } = useAccessibility();
 
   const recognitionRef = useRef(null);
+  const restartTimerRef = useRef(null);
   const [status, setStatus] = useState("");
 
   useEffect(() => {
@@ -54,33 +56,42 @@ function VoiceNavigation() {
     recognition.continuous = true;
     recognition.interimResults = false;
 
+    recognitionRef.current = recognition;
+
     recognition.onstart = () => {
       setIsListening(true);
       setStatus("Listening for commands...");
     };
 
     recognition.onend = () => {
-        setIsListening(false);
+      setIsListening(false);
 
-        if (voiceEnabled) {
-            setStatus("Restarting voice navigation...");
+      if (voiceEnabled && recognitionRef.current === recognition) {
+        setStatus("Restarting voice navigation...");
 
-            setTimeout(() => {
-                if (recognitionRef.current === recognition) {
-                    try {
-                        recognition.start();
-                        } catch (error) {
-                 console.log("Recognition restart:", error.message);
-                    }
-                }
-            }, 500);
-        } else {
-            setStatus("");
-             }
+        restartTimerRef.current = setTimeout(() => {
+          if (recognitionRef.current === recognition) {
+            try {
+              recognition.start();
+            } catch (error) {
+              console.log("Recognition restart:", error.message);
+            }
+          }
+        }, 700);
+      } else {
+        setStatus("");
+      }
     };
 
     recognition.onerror = (event) => {
       setStatus(`Voice recognition error: ${event.error}`);
+
+      if (
+        event.error === "not-allowed" ||
+        event.error === "service-not-allowed"
+      ) {
+        setVoiceEnabled(false);
+      }
     };
 
     recognition.onresult = (event) => {
@@ -89,26 +100,67 @@ function VoiceNavigation() {
           .toLowerCase()
           .trim();
 
+      console.log("Voice command:", result);
+
       const matchedCommand = commands.find((command) =>
         command.phrases.some((phrase) => result.includes(phrase))
       );
 
       if (matchedCommand) {
-        announce(`Opening ${matchedCommand.target.replace("/", "") || "home"}`);
+        const target = matchedCommand.target;
 
-        window.location.href = matchedCommand.target;
+        announce(
+          `Opening ${target.replace("/", "") || "home"}`
+        );
+
+        if (target === "/") {
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
+
+          window.history.replaceState(null, "", "/");
+        } else {
+          const sectionId = target.replace("/", "");
+          const section = document.getElementById(sectionId);
+
+          if (section) {
+            section.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+
+            window.history.replaceState(
+              null,
+              "",
+              `#${sectionId}`
+            );
+          } else {
+            setStatus(`${sectionId} section not found.`);
+          }
+        }
       } else {
         setStatus(`Command not recognised: ${result}`);
       }
     };
 
-    recognitionRef.current = recognition;
-
     return () => {
+      if (restartTimerRef.current) {
+        clearTimeout(restartTimerRef.current);
+      }
+
+      recognition.onend = null;
       recognition.stop();
+
       recognitionRef.current = null;
+      setIsListening(false);
     };
-  }, [voiceEnabled, setIsListening, announce]);
+  }, [
+    voiceEnabled,
+    setIsListening,
+    setVoiceEnabled,
+    announce,
+  ]);
 
   useEffect(() => {
     const recognition = recognitionRef.current;
@@ -118,10 +170,14 @@ function VoiceNavigation() {
     if (voiceEnabled) {
       try {
         recognition.start();
-      } catch {
-        // Recognition may already be active.
+      } catch (error) {
+        console.log("Recognition start:", error.message);
       }
     } else {
+      if (restartTimerRef.current) {
+        clearTimeout(restartTimerRef.current);
+      }
+
       recognition.stop();
       setStatus("");
     }
@@ -129,13 +185,9 @@ function VoiceNavigation() {
 
   return (
     <div className="voice-status" aria-live="polite">
-
       {voiceEnabled && (
-        <p>
-          🎙️ {status || "Voice navigation enabled"}
-        </p>
+        <p>🎙️ {status || "Voice navigation enabled"}</p>
       )}
-
     </div>
   );
 }

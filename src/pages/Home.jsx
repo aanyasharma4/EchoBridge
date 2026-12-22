@@ -69,7 +69,7 @@ function Home() {
           <div className="hero-buttons">
 
             <a href="#features" className="primary-button">
-              Explore Features →
+              Explore Features
             </a>
 
             <a href="#community" className="secondary-button">
