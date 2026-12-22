@@ -13,7 +13,9 @@ function AccessibilityMenu() {
 
       <details className="accessibility-dropdown">
 
-        <summary aria-label="Open accessibility settings">
+        <summary
+          aria-label="Accessibility settings"
+          data-read-aloud="Accessibility settings. Open to change voice navigation and read aloud settings.">
           ♿ Accessibility
         </summary>
 

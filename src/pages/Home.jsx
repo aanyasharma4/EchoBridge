@@ -141,6 +141,7 @@ function Home() {
             <article
               className="feature-card"
               id={feature.id}
+              data-read-aloud={`${feature.title}. ${feature.description}. Explore ${feature.title}.`}
               key={feature.id}
             >
 
