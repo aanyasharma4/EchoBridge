@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+tensorflow
+mediapipe==0.10.35
+numpy
+opencv-python
+python-multipart

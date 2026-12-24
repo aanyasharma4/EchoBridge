@@ -1,8 +1,9 @@
+import ISLRecognition from "../components/ISLRecognition";
+
 function Communication() {
   return (
-    <div>
-      <h1>Communication</h1>
-      <p>Welcome to the Communication page!</p>
+    <div className="min-h-screen bg-gray-50 p-6">
+      <ISLRecognition />
     </div>
   );
 }

@@ -1,3 +1,69 @@
-node_modules/
+# ==============================
+# Node.js
+# ==============================
 node_modules/
 dist/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==============================
+# Environment variables / Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+ENV/
+
+# ==============================
+# Machine Learning Models
+# ==============================
+*.keras
+*.h5
+*.npy
+*.npz
+*.task
+*.tflite
+*.onnx
+*.ckpt
+
+# ==============================
+# Datasets and Processed Data
+# ==============================
+dataset/
+datasets/
+Processed_Data/
+EchoBridge-ML/
+
+# ==============================
+# Training Outputs
+# ==============================
+checkpoints/
+logs/
+runs/
+
+# ==============================
+# Jupyter Notebook
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# IDE / Editor
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# Operating System
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
