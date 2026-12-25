@@ -8,6 +8,18 @@ const commands = [
     target: "/communication",
   },
   {
+    phrases: ["open isl recognition", "go to isl recognition"],
+    target: "/communication?tab=isl",
+  },
+  {
+    phrases: ["open speech to text", "go to speech to text"],
+    target: "/communication?tab=stt",
+  },
+  {
+    phrases: ["open text to speech", "go to text to speech"],
+    target: "/communication?tab=tts",
+  },
+  {
     phrases: ["open community", "go to community"],
     target: "/community",
   },
@@ -44,7 +56,6 @@ function VoiceNavigation() {
   const voiceEnabledRef = useRef(voiceEnabled);
   const isStartingRef = useRef(false);
 
-  // Keep the latest functions available without recreating recognition.
   const navigateRef = useRef(navigate);
   const announceRef = useRef(announce);
 
@@ -54,7 +65,6 @@ function VoiceNavigation() {
 
   const [status, setStatus] = useState("");
 
-  // Create speech recognition.
   useEffect(() => {
     const SpeechRecognition =
       window.SpeechRecognition ||
@@ -75,7 +85,6 @@ function VoiceNavigation() {
 
     const startRecognition = () => {
       if (!voiceEnabledRef.current) return;
-
       if (isStartingRef.current) return;
 
       isStartingRef.current = true;
@@ -90,7 +99,6 @@ function VoiceNavigation() {
 
     recognition.onstart = () => {
       isStartingRef.current = true;
-
       setIsListening(true);
       setStatus("Listening for commands...");
     };
@@ -149,17 +157,20 @@ function VoiceNavigation() {
       if (matchedCommand) {
         const target = matchedCommand.target;
 
-        announceRef.current(
-          `Opening ${target.replace("/", "") || "home"}`
-        );
+        const destination = target.split("?")[0];
+        const tab = new URLSearchParams(target.split("?")[1] || "").get("tab");
 
+        const announcement = tab
+          ? `Opening ${tab === "isl" ? "ISL Recognition" : tab === "stt" ? "Speech to Text" : "Text to Speech"}`
+          : `Opening ${destination.replace("/", "") || "home"}`;
+
+        announceRef.current(announcement);
         navigateRef.current(target);
       } else {
         setStatus(`Command not recognised: ${result}`);
       }
     };
 
-    // Cleanup when the component is removed.
     return () => {
       if (restartTimerRef.current) {
         clearTimeout(restartTimerRef.current);
@@ -179,7 +190,6 @@ function VoiceNavigation() {
     };
   }, [setIsListening, setVoiceEnabled]);
 
-  // Start and stop recognition when the user changes the setting.
   useEffect(() => {
     const recognition = recognitionRef.current;
 
@@ -205,7 +215,6 @@ function VoiceNavigation() {
       }
 
       isStartingRef.current = false;
-
       recognition.stop();
 
       setIsListening(false);

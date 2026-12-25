@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import ISLRecognition from "../components/ISLRecognition";
 import SpeechToText from "../components/SpeechToText";
 import TextToSpeech from "../components/TextToSpeech";
@@ -10,7 +11,21 @@ const tabs = [
 ];
 
 function Communication() {
-  const [activeTab, setActiveTab] = useState("isl");
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const requestedTab = searchParams.get("tab");
+
+  const activeTab = tabs.some((tab) => tab.id === requestedTab)
+    ? requestedTab
+    : "isl";
+
+  useEffect(() => {
+    if (!requestedTab) return;
+
+    if (!tabs.some((tab) => tab.id === requestedTab)) {
+      setSearchParams({}, { replace: true });
+    }
+  }, [requestedTab, setSearchParams]);
 
   return (
     <main className="communication-page">
@@ -27,16 +42,14 @@ function Communication() {
           {tabs.map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => setSearchParams({ tab: tab.id })}
               className={`communication-tab ${
                 activeTab === tab.id ? "active" : ""
               }`}
               aria-current={activeTab === tab.id ? "page" : undefined}
             >
               <span className="tab-icon">{tab.icon}</span>
-
               <span className="tab-label">{tab.label}</span>
-
               <span className="tab-number">{tab.number}</span>
             </button>
           ))}
