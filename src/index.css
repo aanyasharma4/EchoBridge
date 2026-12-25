@@ -615,3 +615,345 @@ button {
   outline: 3px solid #7165df;
   outline-offset: 4px;
 }
+
+/* =================================
+   ECHOBRIDGE COMMUNICATION PAGE
+================================= */
+
+.communication-page {
+  min-height: calc(100vh - 75px);
+  display: flex;
+  background: #fafaff;
+  color: #303052;
+  font-family: Inter, Arial, sans-serif;
+}
+
+/* SIDEBAR */
+
+.communication-sidebar {
+  width: 275px;
+  flex-shrink: 0;
+  background: white;
+  border-right: 1px solid #efeff7;
+  padding: 38px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.communication-tag {
+  color: #7568d9;
+  background: #f1efff;
+  padding: 9px 12px;
+  border-radius: 30px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  width: fit-content;
+}
+
+.communication-sidebar h2 {
+  color: #303052;
+  font-size: 23px;
+  margin: 22px 0 8px;
+}
+
+.sidebar-description {
+  color: #85849a;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.communication-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.communication-tab {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 13px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: #77768d;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.communication-tab:hover {
+  background: #f8f7ff;
+  color: #7165df;
+}
+
+.communication-tab.active {
+  background: #f1efff;
+  color: #6357c7;
+  border-color: #e4e0ff;
+}
+
+.tab-icon {
+  font-size: 20px;
+}
+
+.tab-label {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tab-number {
+  font-size: 10px;
+  color: #aaa8c3;
+  font-weight: 700;
+}
+
+.sidebar-note {
+  margin-top: auto;
+  padding: 17px;
+  background: linear-gradient(135deg, #f1efff, #e8f4ff);
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-note span {
+  font-size: 22px;
+}
+
+.sidebar-note p {
+  color: #6259a9;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* MAIN CONTENT */
+
+.communication-content {
+  flex: 1;
+  min-width: 0;
+  padding: 45px;
+}
+
+.communication-heading {
+  margin-bottom: 35px;
+}
+
+.communication-heading h1 {
+  color: #29294f;
+  font-size: clamp(30px, 4vw, 42px);
+  letter-spacing: -1.3px;
+  margin: 18px 0 10px;
+}
+
+.communication-heading h1 span {
+  color: #796be6;
+}
+
+.communication-heading > p {
+  color: #85849a;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* TOOL CARDS */
+
+.communication-workspace {
+  max-width: 900px;
+}
+
+.communication-tool-card {
+  background: white;
+  border: 1px solid #efeff7;
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 12px 35px rgba(75, 65, 150, 0.06);
+}
+
+.tool-icon {
+  width: 55px;
+  height: 55px;
+  background: #f1efff;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.communication-tool-card h2 {
+  color: #303052;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.tool-description {
+  color: #85849a;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.communication-textarea {
+  width: 100%;
+  min-height: 190px;
+  padding: 17px;
+  border: 1px solid #e7e5f3;
+  border-radius: 13px;
+  resize: vertical;
+  outline: none;
+  color: #35345e;
+  background: #fdfdff;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  transition: 0.2s;
+}
+
+.communication-textarea:focus {
+  border-color: #796be6;
+  box-shadow: 0 0 0 3px rgba(121, 107, 230, 0.1);
+}
+
+.communication-textarea::placeholder {
+  color: #aaa8bd;
+}
+
+/* BUTTONS */
+
+.tool-controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.tool-primary-button,
+.tool-secondary-button {
+  border: none;
+  border-radius: 10px;
+  padding: 13px 19px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tool-primary-button {
+  background: #7165df;
+  color: white;
+}
+
+.tool-primary-button:hover:not(:disabled) {
+  background: #574bc5;
+}
+
+.tool-secondary-button {
+  color: #6559c8;
+  background: #f1efff;
+}
+
+.tool-secondary-button:hover:not(:disabled) {
+  background: #e6e2ff;
+}
+
+.tool-primary-button:disabled,
+.tool-secondary-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tool-status {
+  color: #7568d9;
+  font-size: 12px;
+  margin: 15px 0;
+}
+
+/* ISL COMPONENT STYLING */
+
+.communication-workspace > div:not(.communication-tool-card) {
+  background: white;
+  border: 1px solid #efeff7;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(75, 65, 150, 0.06);
+}
+
+.communication-workspace video {
+  border-radius: 14px;
+  background: #f1efff;
+}
+
+.communication-workspace .bg-blue-50 {
+  background: #f1efff;
+}
+
+.communication-workspace .text-blue-700 {
+  color: #7165df;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .communication-sidebar {
+    width: 225px;
+  }
+
+  .communication-content {
+    padding: 30px 22px;
+  }
+}
+
+@media (max-width: 650px) {
+  .communication-page {
+    flex-direction: column;
+  }
+
+  .communication-sidebar {
+    width: 100%;
+    padding: 22px;
+    border-right: none;
+    border-bottom: 1px solid #efeff7;
+  }
+
+  .communication-sidebar h2 {
+    margin-top: 15px;
+  }
+
+  .sidebar-description {
+    margin-bottom: 18px;
+  }
+
+  .communication-tabs {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .communication-tab {
+    min-width: 145px;
+    padding: 12px;
+    gap: 7px;
+  }
+
+  .tab-number {
+    display: none;
+  }
+
+  .sidebar-note {
+    display: none;
+  }
+
+  .communication-content {
+    padding: 28px 17px;
+  }
+
+  .communication-tool-card {
+    padding: 23px;
+  }
+}
