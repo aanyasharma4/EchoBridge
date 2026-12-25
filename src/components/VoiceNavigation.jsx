@@ -39,6 +39,20 @@ const commands = [
     phrases: ["go home", "open home", "go to home"],
     target: "/",
   },
+  {
+  phrases: [
+    "open recommended communities",
+    "go to recommended communities",
+  ],
+  target: "/community?section=recommended",
+  },
+  {
+  phrases: [
+    "open my communities",
+    "go to my communities",
+  ],
+  target: "/community?section=my",
+  },
 ];
 
 function VoiceNavigation() {
