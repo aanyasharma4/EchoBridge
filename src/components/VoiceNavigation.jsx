@@ -53,6 +53,33 @@ const commands = [
   ],
   target: "/community?section=my",
   },
+  {
+  phrases: [
+    "open jobs",
+    "open job opportunities",
+    "go to jobs",
+    "open careers",
+  ],
+  target: "/opportunity?section=jobs",
+},
+{
+  phrases: [
+    "open ngo connect",
+    "open volunteering",
+    "open ngos",
+    "go to ngo connect",
+  ],
+  target: "/opportunity?section=ngo",
+},
+{
+  phrases: [
+    "open government schemes",
+    "open scholarships",
+    "open fellowships",
+    "go to government schemes",
+  ],
+  target: "/opportunity?section=schemes",
+},
 ];
 
 function VoiceNavigation() {
