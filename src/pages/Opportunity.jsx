@@ -485,37 +485,48 @@ function Opportunity() {
             </div>
           )}
 
-          {/* GOVERNMENT: EXPANDABLE SCHEME LIST */}
-          {activeSection === "schemes" && (
-            <div className="opportunity-scheme-list">
-  {filteredOpportunities.map((item) => (
-    <div
-      className="opportunity-scheme-card"
-      key={item.id}
-      data-read-aloud={`${item.title}. ${item.description}`}
-    >
-      <div className="opportunity-scheme-top">
-        <span className="opportunity-scheme-icon">
-          {item.icon || "🎓"}
-        </span>
-
-        <h3>{item.title}</h3>
-      </div>
-
-      <p>{item.description}</p>
-
-      <a
-        href={item.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="opportunity-scheme-link"
+          {/* GOVERNMENT: HORIZONTAL SCHEME LISTINGS */}
+{activeSection === "schemes" && (
+  <div className="opportunity-list">
+    {filteredOpportunities.map((item) => (
+      <article
+        className="opportunity-job-row"
+        key={item.id}
+        data-read-aloud={`${item.name}. ${item.type}. ${item.description}. Supports: ${item.supports.join(", ")}.`}
       >
-        View Details ↗
-      </a>
-    </div>
-  ))}
-</div>
-          )}
+        <div className="opportunity-list-icon">
+          🎓
+        </div>
+
+        <div className="opportunity-list-info">
+          <h3>{item.name}</h3>
+
+          <span className="opportunity-subtitle">
+            {item.type}
+          </span>
+
+          <p>{item.description}</p>
+
+          <div className="opportunity-tags">
+            {item.supports.map((support) => (
+              <span key={support}>{support}</span>
+            ))}
+          </div>
+        </div>
+
+        <a
+          href={item.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="opportunity-explore"
+          aria-label={`View details for ${item.name}`}
+        >
+          View Details ↗
+        </a>
+      </article>
+    ))}
+  </div>
+)}
 
           <div className="opportunities-note">
             <span>ℹ️</span>
