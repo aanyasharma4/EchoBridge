@@ -6,3 +6,7 @@ numpy
 opencv-python
 python-multipart
 sqlalchemy
+pwdlib[argon2]
+PyJWT
+python-dotenv
+email-validator
