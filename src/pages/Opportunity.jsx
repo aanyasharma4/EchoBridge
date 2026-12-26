@@ -488,57 +488,33 @@ function Opportunity() {
           {/* GOVERNMENT: EXPANDABLE SCHEME LIST */}
           {activeSection === "schemes" && (
             <div className="opportunity-scheme-list">
-              {filteredOpportunities.map((item) => (
-                <details
-                  className="opportunity-scheme"
-                  key={item.id}
-                  data-read-aloud={`${item.name}. ${item.type}. ${item.description}. Supports: ${item.supports.join(", ")}.`}
-                >
-                  <summary>
-                    <div className="opportunity-scheme-icon">
-                      🎓
-                    </div>
+  {filteredOpportunities.map((item) => (
+    <div
+      className="opportunity-scheme-card"
+      key={item.id}
+      data-read-aloud={`${item.title}. ${item.description}`}
+    >
+      <div className="opportunity-scheme-top">
+        <span className="opportunity-scheme-icon">
+          {item.icon || "🎓"}
+        </span>
 
-                    <div className="opportunity-scheme-heading">
-                      <h3>{item.name}</h3>
-                      <span>{item.type}</span>
-                    </div>
+        <h3>{item.title}</h3>
+      </div>
 
-                    <span className="opportunity-scheme-arrow">⌄</span>
-                  </summary>
+      <p>{item.description}</p>
 
-                  <div className="opportunity-scheme-content">
-                    <p>{item.description}</p>
-
-                    <div className="opportunity-tags">
-                      {item.supports.map((support) => (
-                        <span key={support}>{support}</span>
-                      ))}
-                    </div>
-
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="opportunity-explore"
-                    >
-                      View Official Details ↗
-                    </a>
-                  </div>
-                </details>
-              ))}
-            </div>
-          )}
-
-          {filteredOpportunities.length === 0 && (
-            <div className="opportunities-empty">
-              <span>🔎</span>
-              <h3>No results found</h3>
-              <p>Try another search keyword.</p>
-              <button onClick={() => setSearch("")}>
-                Clear Search
-              </button>
-            </div>
+      <a
+        href={item.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="opportunity-scheme-link"
+      >
+        View Details ↗
+      </a>
+    </div>
+  ))}
+</div>
           )}
 
           <div className="opportunities-note">
