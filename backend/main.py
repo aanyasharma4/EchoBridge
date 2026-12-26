@@ -2,6 +2,9 @@ import cv2
 import numpy as np
 import tensorflow as tf
 import mediapipe as mp
+from database import engine, Base
+import models_db
+from routers import users
 
 from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,6 +16,9 @@ from collections import deque
 from pathlib import Path
 
 app = FastAPI()
+Base.metadata.create_all(bind=engine)
+
+app.include_router(users.router)
 
 app.add_middleware(
     CORSMiddleware,
