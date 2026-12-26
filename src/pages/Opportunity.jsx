@@ -311,11 +311,13 @@ function Opportunity() {
     }
   }, [searchParams, setSearchParams]);
 
+  const currentSection = sections.find(
+    (section) => section.id === activeSection
+  );
+
   const filteredOpportunities = useMemo(() => {
     return opportunities.filter((item) => {
-      const matchesSection = item.section === activeSection;
-
-      const searchableText = [
+      const text = [
         item.name,
         item.type,
         item.description,
@@ -324,142 +326,230 @@ function Opportunity() {
         .join(" ")
         .toLowerCase();
 
-      return matchesSection && searchableText.includes(search.toLowerCase());
+      return (
+        item.section === activeSection &&
+        text.includes(search.toLowerCase())
+      );
     });
   }, [activeSection, search]);
 
-  const currentSection = sections.find(
-    (section) => section.id === activeSection
-  );
+  const changeSection = (id) => {
+    setSearch("");
+    setSearchParams({ section: id });
+  };
 
   return (
     <div className="opportunities-page">
       <div className="opportunities-header">
         <div>
-          <span className="opportunities-eyebrow">
-            EXPLORE YOUR POSSIBILITIES
-          </span>
           <h1>Opportunities</h1>
           <p>
-            Discover inclusive careers, connect with organisations and explore
-            financial support opportunities.
+            Discover opportunities, connect with organisations and explore
+            support schemes.
           </p>
         </div>
-        <div className="opportunities-header-icon">🌟</div>
+        <span className="opportunities-header-icon">🌟</span>
       </div>
 
-      <div className="opportunities-tabs">
-        {sections.map((section) => (
-          <button
-            key={section.id}
-            className={`opportunities-tab ${
-              activeSection === section.id ? "active" : ""
-            }`}
-            onClick={() => {
-              setSearch("");
-              setSearchParams({ section: section.id });
-            }}
-            aria-pressed={activeSection === section.id}
-          >
-            <span>{section.icon}</span>
-            {section.label}
-          </button>
-        ))}
-      </div>
+      <div className="opportunities-layout">
+        <aside className="opportunities-sidebar">
+          <p className="opportunities-sidebar-title">EXPLORE</p>
 
-      <div className="opportunities-section-heading">
-        <div>
-          <h2>
-            {currentSection?.icon} {currentSection?.label}
-          </h2>
-          <p>
-            {activeSection === "jobs" &&
-              "Explore employment platforms and career development support."}
-            {activeSection === "ngo" &&
-              "Connect with organisations working towards accessibility and inclusion."}
-            {activeSection === "schemes" &&
-              "Explore scholarships, fellowships and government support schemes."}
-          </p>
-        </div>
+          {sections.map((section) => (
+            <button
+              key={section.id}
+              className={`opportunities-sidebar-item ${
+                activeSection === section.id ? "active" : ""
+              }`}
+              onClick={() => changeSection(section.id)}
+              aria-pressed={activeSection === section.id}
+            >
+              <span>{section.icon}</span>
+              {section.label}
+              <span className="sidebar-arrow">›</span>
+            </button>
+          ))}
+        </aside>
 
-        <span className="opportunities-count">
-          {filteredOpportunities.length} resources
-        </span>
-      </div>
-
-      <div className="opportunities-search">
-        <span>🔍</span>
-        <input
-          type="text"
-          placeholder="Search opportunities, organisations or disability support..."
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          aria-label="Search opportunities"
-        />
-        {search && (
-          <button onClick={() => setSearch("")} aria-label="Clear search">
-            ✕
-          </button>
-        )}
-      </div>
-
-      <div className="opportunities-grid">
-        {filteredOpportunities.map((item) => (
-          <article
-            className="opportunity-card"
-            key={item.id}
-            data-read-aloud={`${item.name}. ${item.type}. ${item.description}. Supports: ${item.supports.join(", ")}.`}
-          >
-            <div className="opportunity-card-top">
-              <span className="opportunity-card-icon">
-                {item.section === "jobs"
-                  ? "💼"
-                  : item.section === "ngo"
-                  ? "🤝"
-                  : "🎓"}
-              </span>
-              <span className="opportunity-type">{item.type}</span>
+        <main className="opportunities-content">
+          <div className="opportunities-section-heading">
+            <div>
+              <h2>
+                {currentSection?.icon} {currentSection?.label}
+              </h2>
+              <p>
+                {activeSection === "jobs" &&
+                  "Explore inclusive employment and career opportunities."}
+                {activeSection === "ngo" &&
+                  "Discover organisations and ways to get involved."}
+                {activeSection === "schemes" &&
+                  "Explore scholarships, fellowships and government support."}
+              </p>
             </div>
 
-            <h3>{item.name}</h3>
-            <p className="opportunity-description">{item.description}</p>
+            <span className="opportunities-count">
+              {filteredOpportunities.length} resources
+            </span>
+          </div>
 
-            <div className="opportunity-tags">
-              {item.supports.map((support) => (
-                <span key={support}>{support}</span>
+          <div className="opportunities-search">
+            <span>🔍</span>
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search resources..."
+              aria-label="Search opportunities"
+            />
+            {search && (
+              <button onClick={() => setSearch("")}>✕</button>
+            )}
+          </div>
+
+          {/* JOBS: HORIZONTAL LISTINGS */}
+          {activeSection === "jobs" && (
+            <div className="opportunity-list">
+              {filteredOpportunities.map((item, index) => (
+                <article
+                  className="opportunity-job-row"
+                  key={item.id}
+                  data-read-aloud={`${item.name}. ${item.type}. ${item.description}. Supports: ${item.supports.join(", ")}.`}
+                >
+                  <div className="opportunity-list-icon">
+                    💼
+                  </div>
+
+                  <div className="opportunity-list-info">
+                    <h3>{item.name}</h3>
+                    <span className="opportunity-subtitle">
+                      {item.type}
+                    </span>
+                    <p>{item.description}</p>
+
+                    <div className="opportunity-tags">
+                      {item.supports.map((support) => (
+                        <span key={support}>{support}</span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="opportunity-explore"
+                    aria-label={`Explore ${item.name}`}
+                  >
+                    Explore ↗
+                  </a>
+                </article>
               ))}
             </div>
+          )}
 
-            <a
-              className="opportunity-link"
-              href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Visit ${item.name} website`}
-            >
-              Explore More <span>↗</span>
-            </a>
-          </article>
-        ))}
-      </div>
+          {/* NGO: ORGANISATION DIRECTORY */}
+          {activeSection === "ngo" && (
+            <div className="opportunity-directory">
+              {filteredOpportunities.map((item, index) => (
+                <article
+                  className="opportunity-ngo-row"
+                  key={item.id}
+                  data-read-aloud={`${item.name}. ${item.type}. ${item.description}. Supports: ${item.supports.join(", ")}.`}
+                >
+                  <div className="opportunity-ngo-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </div>
 
-      {filteredOpportunities.length === 0 && (
-        <div className="opportunities-empty">
-          <span>🔎</span>
-          <h3>No results found</h3>
-          <p>Try searching with a different keyword.</p>
-          <button onClick={() => setSearch("")}>Clear Search</button>
-        </div>
-      )}
+                  <div className="opportunity-ngo-info">
+                    <h3>{item.name}</h3>
+                    <span>{item.type}</span>
+                    <p>{item.description}</p>
 
-      <div className="opportunities-note">
-        <span>ℹ️</span>
-        <p>
-          Eligibility, age requirements, application dates and availability
-          may vary. Always check the official organisation or government
-          website for the latest information. Never pay an unverified person
-          for a job, scholarship or application.
-        </p>
+                    <div className="opportunity-tags">
+                      {item.supports.map((support) => (
+                        <span key={support}>{support}</span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="opportunity-ngo-link"
+                    aria-label={`Connect with ${item.name}`}
+                  >
+                    Connect ↗
+                  </a>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {/* GOVERNMENT: EXPANDABLE SCHEME LIST */}
+          {activeSection === "schemes" && (
+            <div className="opportunity-scheme-list">
+              {filteredOpportunities.map((item) => (
+                <details
+                  className="opportunity-scheme"
+                  key={item.id}
+                  data-read-aloud={`${item.name}. ${item.type}. ${item.description}. Supports: ${item.supports.join(", ")}.`}
+                >
+                  <summary>
+                    <div className="opportunity-scheme-icon">
+                      🎓
+                    </div>
+
+                    <div className="opportunity-scheme-heading">
+                      <h3>{item.name}</h3>
+                      <span>{item.type}</span>
+                    </div>
+
+                    <span className="opportunity-scheme-arrow">⌄</span>
+                  </summary>
+
+                  <div className="opportunity-scheme-content">
+                    <p>{item.description}</p>
+
+                    <div className="opportunity-tags">
+                      {item.supports.map((support) => (
+                        <span key={support}>{support}</span>
+                      ))}
+                    </div>
+
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="opportunity-explore"
+                    >
+                      View Official Details ↗
+                    </a>
+                  </div>
+                </details>
+              ))}
+            </div>
+          )}
+
+          {filteredOpportunities.length === 0 && (
+            <div className="opportunities-empty">
+              <span>🔎</span>
+              <h3>No results found</h3>
+              <p>Try another search keyword.</p>
+              <button onClick={() => setSearch("")}>
+                Clear Search
+              </button>
+            </div>
+          )}
+
+          <div className="opportunities-note">
+            <span>ℹ️</span>
+            <p>
+              Eligibility and application dates may change. Always verify
+              current details through the official organisation or government
+              website.
+            </p>
+          </div>
+        </main>
       </div>
     </div>
   );
